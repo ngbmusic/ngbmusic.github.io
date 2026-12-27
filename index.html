@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NGB Music — Nusret Gümüşboğa</title>
+<meta name="description" content="Nusret Gümüşboğa resmi dinleme sayfası. Söz, müzik ve aranje: NGB Music Production.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">NGB</span>
+    <div>
+      <strong>NGB Music Production</strong>
+      <small>Resmi dinleme sayfası</small>
+    </div>
+  </div>
+  <nav>
+    <a href="#dinle">Dinle</a>
+    <a href="#youtube">YouTube</a>
+    <a href="#ai-atolye">AI Atölye</a>
+    <a href="#hakkimda">Hakkında</a>
+    <a class="btn yt-sub" href="https://www.youtube.com/@nusretgumusboga?sub_confirmation=1" target="_blank" rel="noopener">▶ Abone Ol</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Nusret Gümüşboğa</h1>
+    <p class="role">Söz &amp; Müzik · Aranje · Prodüksiyon</p>
+    <p class="sub">Şarkılarımı buradan dinleyebilirsiniz. Yeni kayıtlar eklendikçe bu liste güncellenir.</p>
+    <p>
+      <a href="#dinle" class="btn">Şarkıları dinle</a>
+      <a href="https://www.youtube.com/@nusretgumusboga?sub_confirmation=1" target="_blank" rel="noopener" class="btn ghost">YouTube kanalımıza abone ol</a>
+    </p>
+  </section>
+
+  <section id="dinle" class="panel">
+    <h2>Dinle</h2>
+    <div class="now">
+      <div class="cover" id="cover">NGB</div>
+      <div>
+        <h3 id="nowTitle">Bir şarkı seçin</h3>
+        <p id="nowArtist" class="muted">Çalma listesinden bir kayda tıklayın.</p>
+      </div>
+    </div>
+
+    <audio id="audio" preload="metadata"></audio>
+
+    <div class="controls">
+      <button id="prevBtn" type="button" aria-label="Önceki">|◀</button>
+      <button id="playBtn" type="button" aria-label="Çal / Duraklat">▶</button>
+      <button id="nextBtn" type="button" aria-label="Sonraki">▶|</button>
+      <input id="seek" type="range" min="0" max="100" value="0" aria-label="İlerleme">
+      <span id="time" class="time">0:00 / 0:00</span>
+      <input id="vol" type="range" min="0" max="100" value="90" aria-label="Ses düzeyi">
+    </div>
+
+    <ol id="playlist" class="playlist"></ol>
+    <p class="hint">Yeni şarkı eklemek için: MP3 dosyasını <code>audio/</code> klasörüne koyun, <code>tracks.js</code> dosyasına bir satır ekleyin.</p>
+  </section>
+
+  <section id="youtube" class="panel">
+    <h2>YouTube — Tüm Videolar</h2>
+    <p class="muted">Nusret Gümüşboğa YouTube kanalındaki videoların tamamı (<span id="ytCount">yükleniyor</span> video). Bir karta tıklayın, video bu sayfada oynasın.</p>
+    <p>
+      <a class="btn yt-sub" href="https://www.youtube.com/@nusretgumusboga?sub_confirmation=1" target="_blank" rel="noopener">▶ Kanala abone ol</a>
+      <span class="muted">Beğendiğiniz videoları izleyip abone olursanız kanalımız büyür.</span>
+    </p>
+
+    <div class="yt-wrap">
+      <iframe id="ytPlayer" title="YouTube oynatıcı" loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+
+    <label for="ytSearch">Videolarda ara</label>
+    <input id="ytSearch" type="search" placeholder="Şarkı adı yazın...">
+
+    <div id="ytGrid" class="yt-grid"></div>
+
+    <p class="hint">Videolar YouTube üzerinden bu sayfaya gömülür; izlenmeler kanalınıza işlenir. Telif ve yayın kontrolü kanal sahibindedir. Kanal: <a href="https://www.youtube.com/@nusretgumusboga" target="_blank" rel="noopener">youtube.com/@nusretgumusboga</a></p>
+  </section>
+
+  <section id="ai-atolye" class="panel">
+    <h2>AI Şarkı Atölyesi</h2>
+    <p class="muted">Bu bölüm, bilgisayarınızdaki <strong>ACE-Step Studio</strong> ve <strong>YuE2 Studio</strong> uygulamalarında kullanacağınız şarkı tarifini hazırlar. Üretimin kendisi o uygulamalarda yapılır; burası size hazır metni verir.</p>
+
+    <form id="promptForm">
+      <label for="pTopic">Konu / söz fikri</label>
+      <textarea id="pTopic" rows="3" placeholder="Örn: Gurbet ve özlem üzerine, arabesk bir ayrılık hikâyesi..."></textarea>
+
+      <div class="grid3">
+        <div>
+          <label for="pStyle">Tarz</label>
+          <select id="pStyle">
+            <option>Arabesk</option>
+            <option>Pop</option>
+            <option>Fantezi</option>
+            <option>Slow</option>
+            <option>Özgün</option>
+          </select>
+        </div>
+        <div>
+          <label for="pVocal">Vokal</label>
+          <select id="pVocal">
+            <option>Erkek güçlü vokal</option>
+            <option>Kadın vokal</option>
+            <option>Ortak / düet</option>
+          </select>
+        </div>
+        <div>
+          <label for="pMood">Ruh hali</label>
+          <select id="pMood">
+            <option>Duygusal</option>
+            <option>Coşkulu</option>
+            <option>Hüzünlü</option>
+            <option>Umuda dönük</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="btn">Tarifi hazırla</button>
+    </form>
+
+    <label for="promptOut">Hazırlanan tarif</label>
+    <textarea id="promptOut" rows="9" readonly placeholder="Tarifi hazırlayınca metin burada çıkacak..."></textarea>
+    <div class="row">
+      <button id="copyBtn" type="button" class="btn ghost">Kopyala</button>
+      <button id="dlBtn" type="button" class="btn ghost">.txt indir</button>
+    </div>
+    <p class="hint" id="copyMsg" role="status"></p>
+  </section>
+
+  <section id="hakkimda" class="panel">
+    <h2>Hakkında</h2>
+    <p>Nusret Gümüşboğa — söz, müzik ve aranje çalışmalarıyla NGB Music Production çatısı altında üretim yapmaktadır.</p>
+    <p class="credits">Söz &amp; Müzik / Aranje: Nusret Gümüşboğa<br>Prodüksiyon: NGB Music Production</p>
+  </section>
+</main>
+
+<footer>
+  <p>NGB Music Production © 2026 — Söz &amp; Müzik / Aranje: Nusret Gümüşboğa</p>
+  <p><a href="https://www.youtube.com/@nusretgumusboga?sub_confirmation=1" target="_blank" rel="noopener">▶ YouTube kanalımıza abone olun</a></p>
+  <small>Bu site özgün kodla yapılmıştır (MIT lisansı). Dinletilen kayıtlar sanatçının kendi çalışmalarıdır.</small>
+</footer>
+
+<script src="tracks.js"></script>
+<script src="player.js"></script>
+<script src="workshop.js"></script>
+<script src="youtube-videos.js"></script>
+<script src="youtube.js"></script>
+</body>
+</html>
