@@ -14,7 +14,9 @@ Bu site, Nusret Gümüşboğa YouTube kanalının resmi giriş kapısıdır:
   onay ekranını görür.
 - Sahte abone/izlenme kullanılmaz; büyüme gerçek ziyaretçilerledir.
 
-Site herkese açık yayınlanmak üzere tasarlanmıştır (bkz. GitHub Pages notu).
+**Canlı adres:** https://givenchyi58.github.io/
+
+Site GitHub Pages ile herkese açık yayınlanmaktadır.
 
 ## Lisans durumu (neden güvenlidir?)
 
