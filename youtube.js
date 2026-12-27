@@ -80,8 +80,12 @@
   }
 
   var firstOk = null;
-  for (var i = 0; i < videos.length; i++) {
-    if (isEmbeddable(videos[i])) { firstOk = videos[i]; break; }
+  for (var i = 0; i < videos.length && !firstOk; i++) {
+    // Once 2 dakikadan uzun, gomulebilir bir sarki sec (teaser/demo yerine).
+    if (isEmbeddable(videos[i]) && (videos[i].duration || 0) >= 120) firstOk = videos[i];
+  }
+  for (var j = 0; j < videos.length && !firstOk; j++) {
+    if (isEmbeddable(videos[j])) firstOk = videos[j];
   }
   if (firstOk && player) {
     player.src = "https://www.youtube-nocookie.com/embed/" + firstOk.id + "?rel=0";
