@@ -9,6 +9,10 @@
   var search = document.getElementById("ytSearch");
   var countEl = document.getElementById("ytCount");
 
+  function isEmbeddable(v) {
+    return v.embed !== false;
+  }
+
   function fmt(sec) {
     sec = Math.floor(Number(sec) || 0);
     var h = Math.floor(sec / 3600);
@@ -19,6 +23,11 @@
   }
 
   function play(v, card) {
+    if (!isEmbeddable(v)) {
+      // Bu video gomulmeye kapali: dogrudan YouTube sayfasinda ac.
+      window.open("https://www.youtube.com/watch?v=" + v.id, "_blank", "noopener");
+      return;
+    }
     player.src = "https://www.youtube-nocookie.com/embed/" + v.id + "?rel=0&autoplay=1";
     var actives = grid.querySelectorAll(".yt-card.active");
     for (var i = 0; i < actives.length; i++) actives[i].classList.remove("active");
@@ -35,8 +44,9 @@
       if (q && v.title.toLocaleLowerCase("tr-TR").indexOf(q) === -1) return;
       shown++;
 
+      var embed = isEmbeddable(v);
       var card = document.createElement("div");
-      card.className = "yt-card";
+      card.className = "yt-card" + (embed ? "" : " noembed");
 
       var img = document.createElement("img");
       img.loading = "lazy";
@@ -49,7 +59,7 @@
 
       var d = document.createElement("div");
       d.className = "d";
-      d.textContent = fmt(v.duration);
+      d.textContent = fmt(v.duration) + (embed ? "" : " · YouTube'da izle");
 
       card.appendChild(img);
       card.appendChild(t);
@@ -69,8 +79,12 @@
     search.addEventListener("input", function () { render(search.value); });
   }
 
-  if (videos.length && player) {
-    player.src = "https://www.youtube-nocookie.com/embed/" + videos[0].id + "?rel=0";
+  var firstOk = null;
+  for (var i = 0; i < videos.length; i++) {
+    if (isEmbeddable(videos[i])) { firstOk = videos[i]; break; }
+  }
+  if (firstOk && player) {
+    player.src = "https://www.youtube-nocookie.com/embed/" + firstOk.id + "?rel=0";
   }
   render("");
 })();

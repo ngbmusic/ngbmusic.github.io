@@ -212,6 +212,7 @@ textarea:focus, select:focus { outline: 2px solid var(--gold-dark); outline-offs
 .yt-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #000; }
 .yt-card .t { padding: 10px 12px; font-size: 14px; font-weight: 600; line-height: 1.35; }
 .yt-card .d { padding: 0 12px 10px; color: var(--muted); font-size: 12px; }
+.yt-card.noembed img { filter: grayscale(0.5) brightness(0.75); }
 
 .btn.yt-sub { background: #e62117; color: #fff; }
 .btn.yt-sub:hover { background: #b71c12; color: #fff; }
