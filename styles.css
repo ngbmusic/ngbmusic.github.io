@@ -1164,6 +1164,13 @@ select:focus {
    AI Şarkı Atölyesi
    ========================================================================== */
 
+.panel-workshop {
+  background:
+    radial-gradient(560px 260px at 90% 0%, rgba(216, 170, 79, 0.085), transparent 72%),
+    linear-gradient(180deg, #12151d 0%, var(--surface) 100%);
+  border-color: rgba(216, 170, 79, 0.22);
+}
+
 .workshop-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -1171,85 +1178,109 @@ select:focus {
   align-items: stretch;
 }
 
-/* İki ayrı kart: sol form, sağ çıktı */
 .workshop-form,
 .workshop-out {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  padding: clamp(18px, 2.4vw, 26px);
+  padding: clamp(20px, 2.5vw, 26px);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
+}
+
+.workshop-form {
   background: var(--surface-2);
+  border: 1px solid var(--line);
+  transition: border-color 180ms var(--ease);
+}
+
+.workshop-form:hover {
+  border-color: var(--line-strong);
 }
 
 .workshop-out {
   background:
-    radial-gradient(420px 220px at 85% 0%, rgba(216, 170, 79, 0.10), transparent 72%),
+    radial-gradient(420px 200px at 88% 0%, rgba(216, 170, 79, 0.08), transparent 72%),
     var(--surface-input);
-  border-color: var(--line-gold);
+  border: 1px solid var(--line-gold);
+  box-shadow: inset 0 1px 0 rgba(240, 203, 122, 0.08);
 }
 
-.workshop-form label:first-child,
-.workshop-out label:first-child {
-  margin-top: 0;
-}
-
-.workshop-form label,
-.workshop-out label {
+.workshop-card-kicker {
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--gold);
 }
 
+.workshop-form label,
+.workshop-out label {
+  margin-top: 0;
+}
+
+.workshop-form .grid3 label {
+  margin-top: 16px;
+}
+
+.workshop-form textarea,
+.workshop-form select,
+.workshop-out textarea {
+  border-radius: var(--radius-sm);
+  accent-color: var(--gold);
+}
+
+.workshop-form textarea {
+  min-height: 112px;
+}
+
+.workshop-form select {
+  cursor: pointer;
+}
+
+.workshop-form textarea:focus-visible,
+.workshop-form select:focus-visible,
+.workshop-out textarea:focus-visible {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(216, 170, 79, 0.18);
+}
+
 .grid3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .workshop-form .btn {
-  margin-top: 4px;
+  margin-top: auto;
+  align-self: flex-start;
 }
 
 #promptOut {
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 210px;
+  background: rgba(7, 9, 13, 0.72);
+  border-color: rgba(216, 170, 79, 0.24);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 13px;
   line-height: 1.55;
   color: var(--text);
-  min-height: 240px;
 }
 
 .row {
   display: flex;
   gap: 10px;
-  margin-top: 14px;
+  margin-top: 16px;
   flex-wrap: wrap;
 }
 
-.row .btn {
-  min-height: 40px;
-  padding: 9px 18px;
-  font-size: 13px;
-}
-
 #copyMsg {
+  margin-top: 10px;
   min-height: 20px;
   color: var(--gold-light);
-  font-size: 13px;
-}
-
-#copyMsg:empty {
-  display: none;
-}
-
-/* Küçük ekranda form butonu tam genişlik */
-@media (max-width: 780px) {
-  .workshop-form .btn {
-    width: 100%;
-  }
 }
 
 /* ==========================================================================
@@ -1523,8 +1554,14 @@ footer small {
 
   .hero-actions .btn,
   .app-actions .btn,
-  .workshop-form .btn {
+  .workshop-form .btn,
+  .workshop-out .row .btn {
     width: 100%;
+  }
+
+  .workshop-form,
+  .workshop-out {
+    padding: 18px 14px;
   }
 
   .app-actions {
