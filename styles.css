@@ -338,6 +338,16 @@ main {
   color: var(--muted);
 }
 
+.hero .sub.sub-en {
+  margin-top: -18px;
+  margin-bottom: 30px;
+  font-size: 14.5px;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--muted);
+  opacity: 0.86;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -441,6 +451,40 @@ main {
 
 .strip-item span {
   font-size: 13px;
+  color: var(--muted);
+}
+
+/* Global Sanatçı Şeridi */
+.global-band {
+  display: grid;
+  gap: 6px;
+  margin: -8px 0 36px;
+  padding: 20px 24px;
+  background: var(--grad-soft);
+  border: 1px solid var(--line-gold);
+  border-radius: var(--radius-xl);
+}
+
+.global-band-tag {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.global-band-text {
+  margin: 0;
+  max-width: 78ch;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.global-band-en {
+  font-size: 13.5px;
+  font-style: italic;
   color: var(--muted);
 }
 
@@ -1311,6 +1355,13 @@ select:focus {
   line-height: 1.7;
   color: var(--muted);
   max-width: 60ch;
+}
+
+.about-lead.about-en {
+  margin-top: 10px;
+  font-size: 14px;
+  font-style: italic;
+  opacity: 0.86;
 }
 
 .credits {
