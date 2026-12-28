@@ -1167,13 +1167,39 @@ select:focus {
 .workshop-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 28px;
-  align-items: start;
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* İki ayrı kart: sol form, sağ çıktı */
+.workshop-form,
+.workshop-out {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 2.4vw, 26px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.workshop-out {
+  background:
+    radial-gradient(420px 220px at 85% 0%, rgba(216, 170, 79, 0.10), transparent 72%),
+    var(--surface-input);
+  border-color: var(--line-gold);
 }
 
 .workshop-form label:first-child,
 .workshop-out label:first-child {
   margin-top: 0;
+}
+
+.workshop-form label,
+.workshop-out label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--gold);
 }
 
 .grid3 {
@@ -1188,10 +1214,12 @@ select:focus {
 }
 
 #promptOut {
+  flex: 1;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 13px;
   line-height: 1.55;
   color: var(--text);
+  min-height: 240px;
 }
 
 .row {
@@ -1201,9 +1229,27 @@ select:focus {
   flex-wrap: wrap;
 }
 
+.row .btn {
+  min-height: 40px;
+  padding: 9px 18px;
+  font-size: 13px;
+}
+
 #copyMsg {
   min-height: 20px;
   color: var(--gold-light);
+  font-size: 13px;
+}
+
+#copyMsg:empty {
+  display: none;
+}
+
+/* Küçük ekranda form butonu tam genişlik */
+@media (max-width: 780px) {
+  .workshop-form .btn {
+    width: 100%;
+  }
 }
 
 /* ==========================================================================
