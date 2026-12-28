@@ -17,27 +17,34 @@
     var style = val("pStyle");
     var vocal = val("pVocal");
     var mood = val("pMood");
+    var lang = val("pLang") || "Türkçe";
+
+    var lyricLine = lang === "Türkçe"
+      ? "- Sözler Türkçe yazılsın, kafiye ve hece ölçüsüne dikkat edilsin"
+      : "- Sözler " + lang + " dilinde, doğal akıcılıkta ve kafiyeli yazılsın";
 
     return [
-      "SARKI TARIFI (ACE-Step Studio / YuE2 Studio icin)",
-      "================================================",
-      "Konu / soz fikri:",
+      "ŞARKI TARİFİ (ACE-Step Studio / YuE2 Studio için) — GLOBAL",
+      "==========================================================",
+      "Konu / söz fikri:",
       topic,
       "",
       "Tarz: " + style,
       "Vokal: " + vocal,
       "Ruh hali: " + mood,
+      "Dil: " + lang,
       "",
-      "Istenen cikti:",
-      "- Tam sarki: soz + vokal + aranje birlikte uretilsin",
-      "- Yapi: giris, verse, nakarat, verse, nakarat, kopru, final nakarat",
-      "- Nakarat akilda kalici ve tekrarlanabilir olsun",
-      "- Sozler Turkce yazilsin, kafiye ve hece olcusune dikkat edilsin",
-      "- Aranje tarza uygun enstrumanlarla tamamlansin, vokal onde duyulsun",
+      "İstenen çıktı:",
+      "- Tam şarkı: söz + vokal + aranje birlikte üretilsin",
+      "- Yapı: giriş, verse, nakarat, verse, nakarat, köprü, final nakarat",
+      "- Nakarat akılda kalıcı ve tekrarlanabilir olsun",
+      lyricLine,
+      "- Aranje, " + style + " tarzına uygun enstrümanlar ve ritimle tamamlansın; vokal önde duyulsun",
+      "- Şarkı, uluslararası dinleyiciye de hitap eden global bir prodüksiyon kıvamında olsun",
       "",
       "Notlar:",
-      "- Gerekiyorsa once sozleri ayri duzenleyin, sonra sarki uretimine gecin",
-      "- Uretilen kaydi studiyoda dinleyip secin, gerekirse ayni tarifle varyasyon isteyin"
+      "- Gerekiyorsa önce sözleri ayrı düzenleyin, sonra şarkı üretimine geçin",
+      "- Üretilen kaydı stüdyoda dinleyip seçin; gerekirse aynı tarifle varyasyon isteyin"
     ].join("\n");
   }
 
