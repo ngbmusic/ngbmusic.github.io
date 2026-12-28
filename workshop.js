@@ -24,8 +24,8 @@
       : "- Sözler " + lang + " dilinde, doğal akıcılıkta ve kafiyeli yazılsın";
 
     return [
-      "ŞARKI TARİFİ (ACE-Step Studio / YuE2 Studio için) — GLOBAL",
-      "==========================================================",
+      "ŞARKI TARİFİ — GLOBAL",
+      "======================",
       "Konu / söz fikri:",
       topic,
       "",
@@ -51,21 +51,21 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     out.value = buildPrompt();
-    msg.textContent = "Tarif hazir. Kopyalayip ACE-Step Studio veya YuE2 Studio uygulamasina yapistirin.";
+    msg.textContent = "Tarif hazır. Kopyalayıp Suno AI ya da diğer AI şarkı uygulamanıza yapıştırın.";
     out.focus();
     out.select();
   });
 
   copyBtn.addEventListener("click", function () {
     if (!out.value) {
-      msg.textContent = "Once Tarifi hazirla dugmesine basin.";
+      msg.textContent = "Önce Tarifi hazırla düğmesine basın.";
       return;
     }
     out.select();
     function done(ok) {
       msg.textContent = ok
-        ? "Kopyalandi. ACE-Step Studio / YuE2 Studio uygulamasina yapistirin."
-        : "Kopyalama olmadi; metni elle secip kopyalayin.";
+        ? "Kopyalandı. Suno AI ya da diğer AI şarkı uygulamanıza yapıştırın."
+        : "Kopyalama olmadı; metni elle seçip kopyalayın.";
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(out.value).then(
