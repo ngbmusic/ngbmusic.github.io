@@ -1,30 +1,40 @@
 /* ==========================================================================
    NGB Music Production — Özgün Tasarım Sistemi
-   Koyu obsidyen zemin · Fırçalanmış altın vurgu · Sıfır harici bağımlılık
+   Koyu gece zemin · Pastel canlı vurgular (gül/lila/mint) · Sıfır harici bağımlılık
    ========================================================================== */
 
 :root {
-  --bg: #07090d;
-  --bg-soft: #0b0e14;
-  --surface: #10141c;
-  --surface-2: #151a24;
-  --surface-input: #0a0d13;
-  --surface-active: #1c170f;
+  --bg: #0d1020;
+  --bg-soft: #12162b;
+  --surface: #181d36;
+  --surface-2: #1e2440;
+  --surface-input: #10142a;
+  --surface-active: #2a2350;
 
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.14);
-  --line-gold: rgba(216, 170, 79, 0.36);
-  --line-gold-strong: rgba(240, 203, 122, 0.6);
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --line-gold: rgba(244, 164, 196, 0.40);
+  --line-gold-strong: rgba(157, 233, 213, 0.62);
 
-  --text: #f1ece2;
-  --muted: #a6a197;
-  --subtle: #7e7970;
+  --text: #f6f1fb;
+  --muted: #bdb7d6;
+  --subtle: #8e89ac;
 
-  --gold: #d8aa4f;
-  --gold-light: #f0cb7a;
-  --gold-dark: #9c7224;
-  --gold-ink: #120d05;
-  --gold-glow: rgba(216, 170, 79, 0.14);
+  /* Pastel canlı vurgu paleti (eski altın değişkenleri geriye dönük uyumlu) */
+  --gold: #f4a4c4;        /* pastel gül */
+  --gold-light: #ffd3e2;  /* açık pastel pembe */
+  --gold-dark: #c47aa8;   /* gül gölgesi */
+  --gold-ink: #241026;    /* koyu mürekkep */
+  --gold-glow: rgba(244, 164, 196, 0.16);
+
+  /* Yeni pastel tonlar */
+  --mint: #9de9d5;
+  --lilac: #cdb4ff;
+  --sky: #9fd3ff;
+  --peach: #ffcda1;
+
+  --grad-main: linear-gradient(135deg, #f4a4c4 0%, #cdb4ff 50%, #9de9d5 100%);
+  --grad-soft: linear-gradient(135deg, rgba(244, 164, 196, 0.18) 0%, rgba(205, 180, 255, 0.14) 50%, rgba(157, 233, 213, 0.14) 100%);
 
   --yt: #c22b24;
   --yt-hover: #d6352e;
@@ -57,9 +67,10 @@ body {
   min-height: 100vh;
   background-color: var(--bg);
   background-image:
-    radial-gradient(960px 540px at 80% -60px, rgba(216, 170, 79, 0.10), transparent 65%),
-    radial-gradient(720px 440px at 10% 34%, rgba(216, 170, 79, 0.045), transparent 65%),
-    linear-gradient(180deg, #07090d 0%, #090c12 45%, #07090d 100%);
+    radial-gradient(960px 540px at 80% -60px, rgba(244, 164, 196, 0.16), transparent 65%),
+    radial-gradient(760px 460px at 8% 38%, rgba(157, 233, 213, 0.12), transparent 65%),
+    radial-gradient(700px 420px at 96% 78%, rgba(205, 180, 255, 0.12), transparent 65%),
+    linear-gradient(180deg, #0d1020 0%, #101430 45%, #0d1020 100%);
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 15px;
@@ -222,7 +233,7 @@ main {
   padding: 11px 24px;
   border-radius: 999px;
   border: 1px solid transparent;
-  background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+  background: var(--grad-main);
   color: var(--gold-ink);
   font-family: var(--font-sans);
   font-size: 14px;
@@ -242,7 +253,7 @@ main {
 .btn:hover {
   color: var(--gold-ink);
   transform: translateY(-1px);
-  box-shadow: 0 10px 26px rgba(216, 170, 79, 0.22);
+  box-shadow: 0 10px 26px rgba(244, 164, 196, 0.32), 0 4px 14px rgba(205, 180, 255, 0.22);
 }
 
 .btn:active {
@@ -250,13 +261,13 @@ main {
 }
 
 .btn.ghost {
-  background: rgba(216, 170, 79, 0.04);
+  background: rgba(244, 164, 196, 0.04);
   color: var(--gold-light);
   border-color: var(--line-gold);
 }
 
 .btn.ghost:hover {
-  background: rgba(216, 170, 79, 0.12);
+  background: rgba(244, 164, 196, 0.12);
   border-color: var(--gold);
   color: var(--text);
   box-shadow: none;
@@ -347,7 +358,7 @@ main {
   width: min(360px, 78vw);
   height: min(360px, 78vw);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(216, 170, 79, 0.22) 0%, rgba(216, 170, 79, 0.05) 42%, transparent 72%);
+  background: radial-gradient(circle, rgba(244, 164, 196, 0.22) 0%, rgba(244, 164, 196, 0.05) 42%, transparent 72%);
   pointer-events: none;
 }
 
@@ -357,7 +368,7 @@ main {
   aspect-ratio: 1;
   border-radius: 50%;
   padding: 18px;
-  background: linear-gradient(145deg, rgba(216, 170, 79, 0.26), rgba(255, 255, 255, 0.04) 48%, rgba(156, 114, 36, 0.16));
+  background: linear-gradient(145deg, rgba(244, 164, 196, 0.26), rgba(255, 255, 255, 0.04) 48%, rgba(196, 122, 168, 0.16));
   border: 1px solid var(--line-gold);
   box-shadow:
     0 28px 64px rgba(0, 0, 0, 0.65),
@@ -447,8 +458,8 @@ main {
 
 .panel-featured {
   background:
-    radial-gradient(640px 280px at 14% 0%, rgba(216, 170, 79, 0.11), transparent 70%),
-    linear-gradient(180deg, #15171e 0%, #0f131b 100%);
+    radial-gradient(640px 280px at 14% 0%, rgba(244, 164, 196, 0.11), transparent 70%),
+    linear-gradient(180deg, #1b2038 0%, #141931 100%);
   border-color: var(--line-gold);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
 }
@@ -557,7 +568,7 @@ main {
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold) 62%, var(--gold-dark));
+  background: var(--grad-main);
   border: 2px solid rgba(18, 13, 5, 0.6);
   box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35);
 }
@@ -586,8 +597,8 @@ main {
   animation: vinylSpin 14s linear infinite;
   box-shadow:
     0 14px 36px rgba(0, 0, 0, 0.6),
-    0 0 0 5px rgba(216, 170, 79, 0.10),
-    0 0 28px rgba(216, 170, 79, 0.18);
+    0 0 0 5px rgba(244, 164, 196, 0.10),
+    0 0 28px rgba(244, 164, 196, 0.18);
 }
 
 .cover.playing::after {
@@ -646,7 +657,7 @@ input[type="range"] {
 input[type="range"]::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: 999px;
-  background: #232833;
+  background: #2a3057;
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -659,7 +670,7 @@ input[type="range"]::-webkit-slider-thumb {
   border-radius: 50%;
   background: var(--gold-light);
   border: 2px solid var(--gold-ink);
-  box-shadow: 0 0 0 3px rgba(216, 170, 79, 0.18);
+  box-shadow: 0 0 0 3px rgba(244, 164, 196, 0.18);
   transition: transform 150ms var(--ease);
 }
 
@@ -670,7 +681,7 @@ input[type="range"]:hover::-webkit-slider-thumb {
 input[type="range"]::-moz-range-track {
   height: 6px;
   border-radius: 999px;
-  background: #232833;
+  background: #2a3057;
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -680,7 +691,7 @@ input[type="range"]::-moz-range-thumb {
   border-radius: 50%;
   background: var(--gold-light);
   border: 2px solid var(--gold-ink);
-  box-shadow: 0 0 0 3px rgba(216, 170, 79, 0.18);
+  box-shadow: 0 0 0 3px rgba(244, 164, 196, 0.18);
 }
 
 #seek {
@@ -739,16 +750,16 @@ input[type="range"]::-moz-range-thumb {
 #playBtn {
   width: 60px;
   height: 60px;
-  background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+  background: var(--grad-main);
   color: var(--gold-ink);
   border-color: var(--gold);
   font-size: 20px;
-  box-shadow: 0 10px 26px rgba(216, 170, 79, 0.28);
+  box-shadow: 0 10px 26px rgba(244, 164, 196, 0.28);
 }
 
 #playBtn:hover {
   color: var(--gold-ink);
-  box-shadow: 0 12px 30px rgba(216, 170, 79, 0.36);
+  box-shadow: 0 12px 30px rgba(244, 164, 196, 0.36);
 }
 
 .vol-wrap {
@@ -804,7 +815,7 @@ input[type="range"]::-moz-range-thumb {
 
 .playlist li:hover {
   border-color: var(--line-gold);
-  background: #171a21;
+  background: #222848;
 }
 
 .playlist li.active {
@@ -845,7 +856,7 @@ input[type="range"]::-moz-range-thumb {
 
 .app-card-featured {
   background:
-    radial-gradient(420px 220px at 85% 0%, rgba(216, 170, 79, 0.14), transparent 72%),
+    radial-gradient(420px 220px at 85% 0%, rgba(244, 164, 196, 0.14), transparent 72%),
     #14171f;
   border-color: var(--line-gold);
 }
@@ -883,7 +894,7 @@ input[type="range"]::-moz-range-thumb {
       transparent 1px,
       transparent 38px
     ),
-    linear-gradient(180deg, #0b0e14 0%, #11151d 100%);
+    linear-gradient(180deg, #12162b 0%, #1e2440 100%);
 }
 
 .daw-lane {
@@ -917,7 +928,7 @@ input[type="range"]::-moz-range-thumb {
   left: 44%;
   width: 1px;
   background: var(--gold-light);
-  box-shadow: 0 0 10px rgba(240, 203, 122, 0.6);
+  box-shadow: 0 0 10px rgba(255, 211, 226, 0.6);
 }
 
 .app-visual-soon {
@@ -1071,7 +1082,7 @@ textarea:focus,
 select:focus {
   outline: none;
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(216, 170, 79, 0.16);
+  box-shadow: 0 0 0 3px rgba(244, 164, 196, 0.16);
 }
 
 .yt-grid {
@@ -1095,7 +1106,7 @@ select:focus {
 }
 
 .yt-grid::-webkit-scrollbar-thumb {
-  background: rgba(216, 170, 79, 0.35);
+  background: rgba(244, 164, 196, 0.35);
   border-radius: 999px;
 }
 
@@ -1120,7 +1131,7 @@ select:focus {
 .yt-card:hover {
   transform: translateY(-2px);
   border-color: var(--line-gold);
-  background: #191f2a;
+  background: #232a4a;
 }
 
 .yt-card.active {
@@ -1166,9 +1177,9 @@ select:focus {
 
 .panel-workshop {
   background:
-    radial-gradient(560px 260px at 90% 0%, rgba(216, 170, 79, 0.085), transparent 72%),
+    radial-gradient(560px 260px at 90% 0%, rgba(244, 164, 196, 0.085), transparent 72%),
     linear-gradient(180deg, #12151d 0%, var(--surface) 100%);
-  border-color: rgba(216, 170, 79, 0.22);
+  border-color: rgba(244, 164, 196, 0.22);
 }
 
 .workshop-grid {
@@ -1199,10 +1210,10 @@ select:focus {
 
 .workshop-out {
   background:
-    radial-gradient(420px 200px at 88% 0%, rgba(216, 170, 79, 0.08), transparent 72%),
+    radial-gradient(420px 200px at 88% 0%, rgba(244, 164, 196, 0.08), transparent 72%),
     var(--surface-input);
   border: 1px solid var(--line-gold);
-  box-shadow: inset 0 1px 0 rgba(240, 203, 122, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 211, 226, 0.08);
 }
 
 .workshop-card-kicker {
@@ -1244,7 +1255,7 @@ select:focus {
 .workshop-out textarea:focus-visible {
   outline: none;
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(216, 170, 79, 0.18);
+  box-shadow: 0 0 0 3px rgba(244, 164, 196, 0.18);
 }
 
 .grid3 {
@@ -1263,7 +1274,7 @@ select:focus {
   flex: 1 1 auto;
   min-height: 210px;
   background: rgba(7, 9, 13, 0.72);
-  border-color: rgba(216, 170, 79, 0.24);
+  border-color: rgba(244, 164, 196, 0.24);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 13px;
   line-height: 1.55;
