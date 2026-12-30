@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajan Nusret — Prompt Aranjörü | NGB Music Production</title>
+<style>
+  :root{--bg:#14110d;--card:#1e1a14;--gold:#d9a441;--text:#f3ead8;--muted:#b8a888;--line:#3a3222}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Segoe UI,system-ui,sans-serif;background:var(--bg);color:var(--text)}
+  header{padding:28px 20px;text-align:center;border-bottom:1px solid var(--line)}
+  header h1{margin:0;font-size:30px;color:var(--gold);letter-spacing:.5px}
+  header p{margin:6px 0 0;color:var(--muted)}
+  main{max-width:880px;margin:0 auto;padding:24px 16px 40px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+  label{display:block;margin:12px 0 6px;font-weight:600}
+  textarea,input,select{width:100%;background:#14110d;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:15px}
+  textarea{min-height:150px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.row{grid-template-columns:1fr}}
+  button{background:var(--gold);color:#14110d;border:0;border-radius:8px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px}
+  button:hover{filter:brightness(1.1)}
+  .out{display:none}
+  .out pre{white-space:pre-wrap;background:#14110d;border:1px solid var(--line);border-radius:8px;padding:14px;font-size:14px;overflow-x:auto}
+  .copy{background:#2c2517;color:var(--gold);border:1px solid var(--gold);padding:6px 14px;font-size:13px;margin:8px 0 0}
+  h3{color:var(--gold);margin:18px 0 8px}
+  footer{text-align:center;color:var(--muted);padding:18px;font-size:13px;border-top:1px solid var(--line)}
+  .hint{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <p><a href="../" style="color:#d9a441">← NGB Music ana sayfa</a></p>
+  <h1>Ajan Nusret — Prompt Aranjörü</h1>
+  <p>Sözünü yapıştır, istediğini anlat — sana Suno'ya hazır promptu hazırlayayım.</p>
+</header>
+<main>
+  <div class="card">
+    <label for="kategori">Kategori</label>
+    <select id="kategori">
+      <option value="auto">Otomatik (istekten anlasın)</option>
+      <option value="turku">Dertli Türkü</option>
+      <option value="arabesk">Arabesk</option>
+      <option value="arabesk_funk">Arabesk Funk</option>
+      <option value="ankara_havasi">Ankara Havası</option>
+      <option value="bossa">Bossa Nova</option>
+      <option value="pop_slow">Türkçe Pop (Slow)</option>
+      <option value="rock">Rock</option>
+      <option value="ozan">Ozan / Sözlü Türkü</option>
+      <option value="fonk">Phonk</option>
+    </select>
+
+    <label for="istek">Ne istiyorsun? (kendi cümlelerinle anlat)</label>
+    <input id="istek" type="text" placeholder="örn: dertli olsun, bağlama ağırlıklı, yavaş ve içli">
+
+    <label for="soz">Şarkı sözlerin</label>
+    <textarea id="soz" placeholder="Sözlerini buraya yapıştır..."></textarea>
+    <p class="hint">Sözlerine dokunulmaz; sadece bölüm etiketleri ([Verse], [Chorus]...) eklenir.</p>
+
+    <button id="hazirla" type="button">Promptu Hazırla</button>
+  </div>
+
+  <div class="card out" id="sonuc">
+    <h3>Suno Style Prompt</h3>
+    <pre id="outStyle"></pre>
+    <button class="copy" data-target="outStyle" type="button">Kopyala</button>
+
+    <h3>Etiketli Sözler</h3>
+    <pre id="outSoz"></pre>
+    <button class="copy" data-target="outSoz" type="button">Kopyala</button>
+
+    <h3>Negative Prompt</h3>
+    <pre id="outNeg"></pre>
+    <button class="copy" data-target="outNeg" type="button">Kopyala</button>
+
+    <p class="hint" id="outMeta"></p>
+  </div>
+</main>
+<footer>
+  Söz &amp; Müzik / Aranje: Nusret Gümüşboğa · Prodüksiyon: NGB Music Production<br>
+  Bu site şarkı üretmez; hazırladığı metni Suno, Udio vb. servislere yapıştırırsınız.
+</footer>
+
+<script>
+const ARSIV = {
+  turku:{ad:"Dertli Türkü",bpm:"72-84 BPM",style:"traditional Turkish folk, melancholic, bağlama lead, acoustic guitar, soft strings, male vocal, emotional, slow tempo, anatolian melody, rubato phrasing",neg:"electronic drums, edm drop, rap, autotune, english lyrics"},
+  arabesk:{ad:"Arabesk",bpm:"78-92 BPM",style:"arabesk, dramatic Turkish orchestration, strings, clarinet, bağlama, emotional male vocal, vintage 80s tone, moderate slow tempo, rich reverb",neg:"edm, trap drums, rap, autotune, modern pop synths"},
+  arabesk_funk:{ad:"Arabesk Funk",bpm:"100-112 BPM",style:"arabesk funk groove, funk bassline, bağlama riffs, electric guitar, brass stabs, energetic male vocal, danceable turkish groove",neg:"slow tempo, edm drop, rap verses"},
+  ankara_havasi:{ad:"Ankara Havası",bpm:"120-140 BPM",style:"ankara havasi, fast turkish folk dance, saz and bağlama, davul zurna energy, darbuka, joyful male vocal, wedding folk",neg:"slow ballad, edm, rap"},
+  bossa:{ad:"Bossa Nova",bpm:"120-140 BPM (hissedilen 60-70)",style:"bossa nova, soft nylon guitar, brushes drums, warm bass, intimate male vocal, jazzy chords, gentle romantic mood",neg:"heavy drums, edm, distorted guitar"},
+  pop_slow:{ad:"Türkçe Pop (Slow)",bpm:"76-90 BPM",style:"turkish pop ballad, piano and strings, modern production, emotional male vocal, catchy chorus, clean mix",neg:"arabesk ornament overload, trap, edm drop"},
+  rock:{ad:"Rock",bpm:"110-130 BPM",style:"turkish rock, electric guitars, driving drums, bass, powerful male vocal, anthemic chorus",neg:"edm, folk instruments except bağlama solo"},
+  ozan:{ad:"Ozan / Sözlü Türkü",bpm:"80-95 BPM",style:"ozan style turkish folk, bağlama, simple accompaniment, storytelling male vocal, raw and sincere, minimal production",neg:"pop production, synths, autotune, heavy drums"},
+  fonk:{ad:"Phonk",bpm:"68-75 BPM (çift zaman hissi)",style:"phonk drift groove, cowbell melody, memphis distorted 808, dark turkish vocal vibe, slow heavy bounce",neg:"acoustic folk instruments, bright pop chords"}
+};
+const ANAHTAR = [
+  ["turku",["türkü","turku","dertli"]],
+  ["arabesk_funk",["arabesk funk","funk arabesk"]],
+  ["arabesk",["arabesk"]],
+  ["ankara_havasi",["ankara havası","ankara havasi","düğün","halay"]],
+  ["bossa",["bossa"]],
+  ["ozan",["ozan","aşık"]],
+  ["rock",["rock"]],
+  ["pop_slow",["pop","slow","ballad"]],
+  ["fonk",["phonk","drift","fonk"]]
+];
+function kategoriBul(istek, secim){
+  if(secim && secim!=="auto") return secim;
+  const t=(istek||"").toLocaleLowerCase("tr");
+  for(const [k,ws] of ANAHTAR){ if(ws.some(w=>t.includes(w))) return k; }
+  return "turku";
+}
+function etiketle(soz){
+  const metin=(soz||"").trim();
+  if(!metin) return "[Verse]\n(boş)";
+  if(metin.includes("[") && metin.includes("]")) return metin;
+  const parcalar=metin.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);
+  if(parcalar.length===1) return "[Verse]\n"+metin;
+  const norm=s=>s.toLocaleLowerCase("tr").split(/\s+/).join(" ").slice(0,80);
+  const sayac={}; parcalar.forEach(p=>{sayac[norm(p)]=(sayac[norm(p)]||0)+1;});
+  let chorus=false; const out=[];
+  parcalar.forEach((p,i)=>{
+    let etiket;
+    if(sayac[norm(p)]>1){etiket="Chorus";chorus=true;}
+    else if(i===parcalar.length-1 && chorus){etiket="Outro";}
+    else if(i===0){etiket="Verse 1";}
+    else if(i===1 && parcalar.length>3){etiket="Pre-Chorus";}
+    else if(i===1){etiket="Chorus";chorus=true;}
+    else if(!chorus){etiket="Chorus";chorus=true;}
+    else{etiket="Verse 2";}
+    out.push("["+etiket+"]\n"+p);
+  });
+  return out.join("\n\n");
+}
+document.getElementById("hazirla").addEventListener("click",()=>{
+  const istek=document.getElementById("istek").value.trim();
+  const soz=document.getElementById("soz").value;
+  const kat=kategoriBul(istek, document.getElementById("kategori").value);
+  const bilgi=ARSIV[kat];
+  let style=bilgi.style; if(istek) style+=", "+istek;
+  document.getElementById("outStyle").textContent=style;
+  document.getElementById("outSoz").textContent=etiketle(soz);
+  document.getElementById("outNeg").textContent=bilgi.neg;
+  document.getElementById("outMeta").textContent="Kategori: "+bilgi.ad+" · Tempo önerisi: "+bilgi.bpm;
+  document.getElementById("sonuc").style.display="block";
+  document.getElementById("sonuc").scrollIntoView({behavior:"smooth"});
+});
+document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",()=>{
+  const t=document.getElementById(b.dataset.target).textContent;
+  navigator.clipboard.writeText(t).then(()=>{const o=b.textContent;b.textContent="Kopyalandı ✓";setTimeout(()=>b.textContent=o,1500);});
+}));
+</script>
+</body>
+</html>
